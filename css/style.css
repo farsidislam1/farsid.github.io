@@ -765,6 +765,11 @@ h1, h2, h5, .navbar-brand {
 	}
 }
 
+/* Stops phone browsers from darkening the page on their own */
+[data-bs-theme="light"] {
+	color-scheme: only light;
+}
+
 /* ===== Dark mode ===== */
 [data-bs-theme="dark"] {
 	--page: #0e1526;

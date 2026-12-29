@@ -1,11 +1,11 @@
 // Runs in the <head> before the page draws.
-// Uses the visitor's saved choice, or their device setting on a first visit.
+// The site always opens in light mode, whatever the visitor's device is set to.
+// If they turn on dark mode, it stays on for the other pages until they close the tab.
 (function () {
-    let theme = null;
-    try { theme = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+    let theme = "light";
+    try {
+        if (sessionStorage.getItem("theme") === "dark") theme = "dark";
+    } catch (e) { /* storage blocked */ }
 
-    if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
     document.documentElement.setAttribute("data-bs-theme", theme);
 })();

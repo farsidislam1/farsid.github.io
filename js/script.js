@@ -15,7 +15,7 @@ if (topBar) {
 }
 
 // ===== DARK MODE BUTTON =====
-// The starting theme is set in theme.js. This switches it and remembers the choice.
+// The starting theme is set in theme.js. This switches it for the rest of the visit.
 // The sun and moon animation on the button itself is in style.css.
 const themeToggle = document.getElementById("themeToggle");
 
@@ -30,7 +30,7 @@ if (themeToggle) {
     const switchTheme = () => {
         const next = isDark() ? "light" : "dark";
         root.setAttribute("data-bs-theme", next);
-        try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
+        try { sessionStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
         updateLabel();
     };
 
