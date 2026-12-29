@@ -1,3 +1,63 @@
+// ===== SCROLL REVEAL =====
+// Anything with the "reveal" class fades in the first time it scrolls into view
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+function watchReveals(container) {
+    container.querySelectorAll(".reveal:not(.visible)").forEach(item => revealObserver.observe(item));
+}
+
+watchReveals(document);
+
+// ===== HOME PAGE INTRO =====
+// Types out the heading, then fades in the rest of the hero one piece at a time
+const typedTitle = document.getElementById("typedTitle");
+
+if (typedTitle) {
+    const introItems = document.querySelectorAll(".intro-item");
+    const showIntro = () => introItems.forEach((item, i) => {
+        setTimeout(() => item.classList.add("visible"), i * 150);
+    });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // Skip the animation for visitors who have motion turned off
+        introItems.forEach(item => item.classList.add("visible"));
+    } else {
+        const text = typedTitle.textContent;
+        typedTitle.setAttribute("aria-label", text);
+
+        // Every letter is on the page from the start but invisible, so nothing shifts while typing
+        typedTitle.innerHTML = text.split(" ").map(word =>
+            `<span class="typed-word">${[...word].map(c => `<span class="typed-char">${c}</span>`).join("")}</span>`
+        ).join(" ");
+        typedTitle.classList.add("typing");
+
+        const chars = typedTitle.querySelectorAll(".typed-char");
+        let next = 0;
+
+        const typeNext = () => {
+            if (next > 0) chars[next - 1].classList.remove("cursor");
+
+            if (next < chars.length) {
+                chars[next].classList.add("typed", "cursor");
+                next++;
+                setTimeout(typeNext, 75);
+            } else {
+                chars[chars.length - 1].classList.add("cursor", "blink");
+                showIntro();
+                setTimeout(() => chars[chars.length - 1].classList.remove("cursor", "blink"), 2500);
+            }
+        };
+        setTimeout(typeNext, 300);
+    }
+}
+
 // ===== PROJECTS PAGE =====
 const grid = document.getElementById("projectGrid");
 const filterBar = document.getElementById("filters");
@@ -20,7 +80,7 @@ function renderProjects(list) {
             : "";
 
         grid.innerHTML += `
-      <div class="col-md-6 col-lg-4 reveal visible">
+      <div class="col-md-6 col-lg-4 reveal">
         <div class="card project-card h-100 cat-${project.category.toLowerCase()}">
           <div class="card-body d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -37,6 +97,8 @@ function renderProjects(list) {
         </div>
       </div>`;
     });
+
+    watchReveals(grid);
 }
 
 // Build filter buttons from the categories in the JSON
@@ -132,22 +194,6 @@ counters.forEach(counter => {
         counter.textContent = current.toLocaleString("en-US") + suffix;
     }, 30);
 });
-
-// scroll reveal for timeline cards
-const revealItems = document.querySelectorAll(".reveal");
-
-if (revealItems.length > 0) {
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15 });
-
-    revealItems.forEach(item => observer.observe(item));
-}
 
 // ===== CONTACT PAGE =====
 const copyBtn = document.getElementById("copyEmailBtn");

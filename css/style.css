@@ -46,6 +46,7 @@ h1, h2, h5, .navbar-brand {
 	background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
 	color: #fff;
 	padding: 5rem 0;
+	overflow: hidden;
 }
 
 .profile-photo {
@@ -349,6 +350,71 @@ h1, h2, h5, .navbar-brand {
 		opacity: 1;
 		transform: translateY(0);
 	}
+
+/* Cards in a row appear one after another */
+.row > .reveal:nth-child(3n + 2) {
+	transition-delay: 0.1s;
+}
+
+.row > .reveal:nth-child(3n) {
+	transition-delay: 0.2s;
+}
+
+/* Home page intro: hidden until the heading is typed out */
+.js .intro-item {
+	opacity: 0;
+	transform: translateY(20px);
+	transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+	.js .intro-item.visible {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+.js .hero-title:not(.typing) {
+	visibility: hidden;
+}
+
+.typed-word {
+	white-space: nowrap;
+}
+
+.typed-char {
+	opacity: 0;
+}
+
+	.typed-char.typed {
+		opacity: 1;
+	}
+
+	.typed-char.cursor {
+		box-shadow: 3px 0 0 var(--accent);
+	}
+
+	.typed-char.blink {
+		animation: blink 0.8s step-end infinite;
+	}
+
+@keyframes blink {
+	50% {
+		box-shadow: none;
+	}
+}
+
+/* Respect visitors who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.js .intro-item {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.js .hero-title:not(.typing) {
+		visibility: visible;
+	}
+}
 
 /*Projects Section*/
 /* Filter buttons */
