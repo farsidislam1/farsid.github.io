@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <!-- Sets light or dark before the page draws, so it never flashes the wrong one -->
+  <script src="js/theme.js"></script>
   <!-- Marks that JavaScript is on, so the intro content is only hidden when it can be animated in -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -16,6 +19,9 @@
   <nav class="navbar navbar-expand-lg navbar-light custom-nav">
     <div class="container">
       <a class="navbar-brand" href="index.html">Farsid Islam</a>
+      <button class="theme-toggle ms-auto order-lg-last" id="themeToggle" type="button" aria-label="Switch to dark mode">
+        <i class="bi bi-moon"></i>
+      </button>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
         <span class="navbar-toggler-icon"></span>
       </button>

@@ -1,3 +1,26 @@
+// ===== DARK MODE BUTTON =====
+// The starting theme is set in theme.js. This switches it and remembers the choice.
+const themeToggle = document.getElementById("themeToggle");
+
+if (themeToggle) {
+    const root = document.documentElement;
+
+    const updateToggle = () => {
+        const dark = root.getAttribute("data-bs-theme") === "dark";
+        themeToggle.innerHTML = `<i class="bi ${dark ? "bi-sun" : "bi-moon"}"></i>`;
+        themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    };
+
+    themeToggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-bs-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
+        updateToggle();
+    });
+
+    updateToggle();
+}
+
 // ===== SCROLL REVEAL =====
 // Anything with the "reveal" class fades in the first time it scrolls into view
 const revealObserver = new IntersectionObserver(entries => {
