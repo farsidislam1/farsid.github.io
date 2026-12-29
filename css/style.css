@@ -22,7 +22,30 @@ h1, h2, h5, .navbar-brand {
 .custom-nav {
 	background-color: var(--navy);
 	padding: 1rem 0;
+	/* Stays at the top of the screen while scrolling */
+	position: sticky;
+	top: 0;
+	z-index: 1020;
+	transition: box-shadow 0.3s ease;
 }
+
+	/* script.js adds "scrolled" once the page moves, so the bar stands out from the content */
+	.custom-nav.scrolled {
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+	}
+
+	/* White menu button on phones, so it shows up on the navy bar */
+	.custom-nav .navbar-toggler {
+		border-color: rgba(255, 255, 255, 0.3);
+	}
+
+		.custom-nav .navbar-toggler:focus {
+			box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+		}
+
+	.custom-nav .navbar-toggler-icon {
+		background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+	}
 
 	.custom-nav .navbar-brand {
 		font-size: 1.4rem;

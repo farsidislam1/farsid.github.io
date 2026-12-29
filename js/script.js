@@ -1,3 +1,13 @@
+// ===== TOP BAR =====
+// Adds a soft shadow under the bar once the page is scrolled
+const topBar = document.querySelector(".custom-nav");
+
+if (topBar) {
+    const updateTopBar = () => topBar.classList.toggle("scrolled", window.scrollY > 10);
+    window.addEventListener("scroll", updateTopBar, { passive: true });
+    updateTopBar();
+}
+
 // ===== DARK MODE BUTTON =====
 // The starting theme is set in theme.js. This switches it and remembers the choice.
 // The sun and moon animation on the button itself is in style.css.
