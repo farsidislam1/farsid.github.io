@@ -1,24 +1,48 @@
 // ===== DARK MODE BUTTON =====
 // The starting theme is set in theme.js. This switches it and remembers the choice.
+// The sun and moon animation on the button itself is in style.css.
 const themeToggle = document.getElementById("themeToggle");
 
 if (themeToggle) {
     const root = document.documentElement;
+    const isDark = () => root.getAttribute("data-bs-theme") === "dark";
 
-    const updateToggle = () => {
-        const dark = root.getAttribute("data-bs-theme") === "dark";
-        themeToggle.innerHTML = `<i class="bi ${dark ? "bi-sun" : "bi-moon"}"></i>`;
-        themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    const updateLabel = () => {
+        themeToggle.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
+    };
+
+    const switchTheme = () => {
+        const next = isDark() ? "light" : "dark";
+        root.setAttribute("data-bs-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
+        updateLabel();
     };
 
     themeToggle.addEventListener("click", () => {
-        const next = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
-        root.setAttribute("data-bs-theme", next);
-        try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
-        updateToggle();
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Older browsers, and visitors with motion turned off, just switch right away
+        if (!document.startViewTransition || reduceMotion) {
+            switchTheme();
+            return;
+        }
+
+        // The new theme spreads out in a circle from the button
+        const box = themeToggle.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const y = box.top + box.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+        const transition = document.startViewTransition(switchTheme);
+        transition.ready.then(() => {
+            root.animate(
+                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                { duration: 800, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+            );
+        }).catch(() => { /* skipped, for example by a quick second click */ });
     });
 
-    updateToggle();
+    updateLabel();
 }
 
 // ===== SCROLL REVEAL =====

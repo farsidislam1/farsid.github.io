@@ -682,6 +682,61 @@ h1, h2, h5, .navbar-brand {
 	}
 }
 
+/* The sun sets out of the button and the moon rises into it, and the reverse */
+.theme-toggle {
+	position: relative;
+	overflow: hidden;
+}
+
+.toggle-sun,
+.toggle-moon {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.45s ease-in, opacity 0.45s ease-in;
+}
+
+.toggle-sun {
+	color: #ffc94d;
+}
+
+.toggle-moon {
+	color: #dbe4ff;
+	transform: translateY(130%) rotate(-60deg);
+	opacity: 0;
+}
+
+[data-bs-theme="dark"] .toggle-sun {
+	transform: translateY(130%) rotate(120deg);
+	opacity: 0;
+}
+
+[data-bs-theme="dark"] .toggle-moon {
+	transform: none;
+	opacity: 1;
+}
+
+/* Whichever one is rising waits for the other to set, then overshoots a little */
+[data-bs-theme="light"] .toggle-sun,
+[data-bs-theme="dark"] .toggle-moon {
+	transition: transform 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) 0.4s, opacity 0.3s ease 0.4s;
+}
+
+/* Lets script.js reveal the new theme in a circle instead of a plain fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.theme-toggle i {
+		transition: none !important;
+	}
+}
+
 /* ===== Dark mode ===== */
 [data-bs-theme="dark"] {
 	--page: #0e1526;
