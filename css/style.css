@@ -441,6 +441,11 @@ h1, h2, h5, .navbar-brand {
 		color: #fff;
 	}
 
+	.project-modal .modal-role {
+		font-weight: 600;
+		margin-bottom: 0.5rem;
+	}
+
 	.project-modal h6 {
 		margin-top: 1rem;
 		font-weight: 700;

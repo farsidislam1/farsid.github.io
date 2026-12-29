@@ -91,6 +91,15 @@ if (grid) {
         document.getElementById("modalTitle").textContent = project.title;
         document.getElementById("modalMeta").textContent = `${project.category} | ${project.date}`;
         document.getElementById("modalDescription").textContent = project.description;
+        // Role and impact are optional, so hide them when a project has none
+        const modalRole = document.getElementById("modalRole");
+        modalRole.textContent = project.role ? `My role: ${project.role}` : "";
+        modalRole.classList.toggle("d-none", !project.role);
+
+        const modalImpact = document.getElementById("modalImpact");
+        modalImpact.textContent = project.impact || "";
+        modalImpact.classList.toggle("d-none", !project.impact);
+
         document.getElementById("modalHighlights").innerHTML =
             project.highlights.map(h => `<li>${h}</li>`).join("");
         document.getElementById("modalTech").innerHTML =
@@ -120,7 +129,7 @@ counters.forEach(counter => {
             current = target;
             clearInterval(timer);
         }
-        counter.textContent = current + suffix;
+        counter.textContent = current.toLocaleString("en-US") + suffix;
     }, 30);
 });
 

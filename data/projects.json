@@ -4,27 +4,30 @@
 		"category": "Data",
 		"date": "Summer 2026",
 		"icon": "bi-graph-up-arrow",
-		"description": "Power BI dashboard that turns a raw monthly cloud billing export into spend trends and year-end forecasts.",
-		"technologies": [ "Power BI", "Excel", "Forecasting" ],
+		"role": "IT Intern, Love's Travel Stops",
+		"description": "Power BI dashboard I built at Love's Travel Stops that turns a raw monthly cloud billing export into spend trends and year-end forecasts.",
+		"impact": "Used by a 5-person SAP team for budget planning",
+		"technologies": [ "Power BI", "DAX", "Data Modeling" ],
 		"highlights": [
-			"Converted a billing export of thousands of rows into a clean reporting model",
-			"Built a spend trend view, a live current-month tracker, and year-end cost forecasts",
-			"Used for budget planning by the team"
+			"Modeled a billing export of thousands of rows into a star schema for reporting",
+			"Wrote DAX measures to forecast year-end spend",
+			"Built a spend trend view and a live current-month tracker"
 		]
 	},
 	{
 		"title": "Marketing with Maven Campaign Analysis",
 		"category": "Data",
-		"date": "Fall 2026",
+		"date": "Sep 2026 - Oct 2026",
 		"icon": "bi-bullseye",
+		"role": "Dashboard builder and presenter, team of 5",
 		"description": "Team Tableau project on 2,232 customers that asked who a retailer's next marketing campaign should target, and with what offer.",
+		"impact": "Team recommended testing a separate bundle offer for families",
 		"technologies": [ "Tableau", "Customer Segmentation", "Data Storytelling" ],
 		"highlights": [
-			"Built and presented the Household Spending and Offer Opportunities dashboards on a team of 5",
-			"Found that customers without kids spent more than twice as much as those with one child ($1,105 vs. $474 on average over two years)",
-			"Found that deals made up 42% of purchases for households with 2+ kids, compared to 7% for those with none",
-			"Recommended testing a separate family bundle against another offer",
-			"Team result: a targeting rule covering 37% of customers that captured 76% of the latest campaign's responders"
+			"Built and presented the Household Spending and Offer Opportunities dashboards",
+			"Showed that households without kids spent over 2x more than one-child households",
+			"Found that families with 2+ kids used deals on 42% of purchases, vs. 7% for households without kids",
+			"As a team, proposed a targeting rule covering 37% of customers that captured 76% of the latest campaign's responders"
 		]
 	},
 	{
@@ -32,11 +35,13 @@
 		"category": "AI",
 		"date": "Summer 2026",
 		"icon": "bi-robot",
-		"description": "Copilot Studio agent prototype that standardizes how users report SAP issues and writes structured summaries for triage.",
-		"technologies": [ "Copilot Studio", "Prompt Engineering", "SAP" ],
+		"role": "IT Intern, Love's Travel Stops",
+		"description": "Copilot Studio agent prototype I built at Love's Travel Stops to turn SAP issue reports into structured ServiceNow tickets.",
+		"impact": "Gives support teams the same key details in every report",
+		"technologies": [ "Copilot Studio", "ServiceNow", "SAP" ],
 		"highlights": [
-			"Designed a guided intake conversation so every report captures the same key details",
-			"Generates structured summaries to speed up incident triage"
+			"Designed a guided conversation that asks users for the details needed to triage an issue",
+			"Standardized free-form SAP issue reports into structured ServiceNow tickets"
 		]
 	},
 	{
@@ -44,25 +49,43 @@
 		"category": "Data",
 		"date": "Summer 2026",
 		"icon": "bi-clipboard-data",
-		"description": "Designed an employee feedback survey, analyzed the results, and built an Excel dashboard with adoption recommendations.",
-		"technologies": [ "Excel", "Survey Design", "Data Visualization" ],
+		"role": "IT Intern, Love's Travel Stops (group project)",
+		"description": "Employee survey and dashboard at Love's Travel Stops on how to improve the company's recognition program.",
+		"impact": "Love's adopted our peer-to-peer recognition recommendation",
+		"technologies": [ "Survey Design", "Excel", "Data Visualization" ],
 		"highlights": [
-			"Designed and distributed the survey",
-			"Analyzed response data and visualized key findings",
-			"Delivered recommendations to improve program adoption"
+			"Helped design and distribute the survey to corporate and field employees",
+			"Analyzed 75 responses and built an Excel dashboard of the key findings",
+			"Presented recommendations to stakeholders with my group"
 		]
 	},
 	{
 		"title": "Customer Churn Prediction",
 		"category": "Data",
-		"date": "Spring 2025",
+		"date": "Jan 2025 - Apr 2025",
 		"icon": "bi-cpu",
-		"description": "Chickasaw Nation case competition project predicting customer churn from behavioral and demographic data.",
-		"technologies": [ "Python", "Machine Learning", "Power BI" ],
+		"role": "Modeling and dashboards, team of 5",
+		"description": "Chickasaw Nation case competition project that predicted which casino patrons were likely to stop visiting, and why.",
+		"impact": "Recommended tiered retention offers based on patron value",
+		"technologies": [ "Python", "Random Forest", "Power BI" ],
 		"highlights": [
-			"Analyzed trip frequency, free play redemption, demographics, and churn indicators",
-			"Built a machine learning model on historical customer data to predict churn",
-			"Presented findings through Power BI dashboards"
+			"Developed a Random Forest churn model in Python",
+			"Found that freeplay was the top predictor of patron churn",
+			"Built Power BI dashboards showing that 15% of patrons drove 85% of coin-in (total wagered)"
+		]
+	},
+	{
+		"title": "Job Scheduling Capacity Forecast",
+		"category": "Data",
+		"date": "Summer 2026",
+		"icon": "bi-speedometer2",
+		"role": "IT Intern, Love's Travel Stops",
+		"description": "Power BI report I built at Love's Travel Stops to forecast growth in RunMyJobs, the tool that schedules automated SAP jobs.",
+		"impact": "Gave the SAP team an early view of year-end capacity needs",
+		"technologies": [ "Power BI", "Forecasting", "SAP" ],
+		"highlights": [
+			"Tracked job history growth across 4 system environments",
+			"Forecasted year-end volume to support capacity planning"
 		]
 	},
 	{
@@ -70,12 +93,13 @@
 		"category": "AI",
 		"date": "Summer 2025",
 		"icon": "bi-chat-dots",
-		"description": "Curated and improved the documentation behind a CustomGPT chatbot for energy market processes.",
+		"role": "Software Analyst Intern, PCI Energy Solutions",
+		"description": "Content and user experience improvements to an AI chatbot at PCI Energy Solutions that answers questions about SPP Markets+, an electricity market.",
+		"impact": "Increased chatbot engagement by 60%",
 		"technologies": [ "CustomGPT", "Technical Writing", "UX" ],
 		"highlights": [
-			"Updated technical documentation on SPP Markets+ processes",
-			"Improved content relevance and user experience",
-			"Increased chatbot engagement by 60%"
+			"Updated the technical documentation the chatbot draws its answers from",
+			"Improved content relevance and user experience"
 		]
 	},
 	{
@@ -83,6 +107,7 @@
 		"category": "Web",
 		"date": "Fall 2026",
 		"icon": "bi-shop",
+		"role": "Web developer, team of 5",
 		"description": "Team of 5 redesign of the website for The Library, a GL Dining bar and kitchen in Norman, Oklahoma.",
 		"technologies": [ "HTML", "CSS", "JavaScript", "Formspree", "GitHub" ],
 		"link": "https://angelinalang.github.io/fullystacked/index.html",
