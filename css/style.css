@@ -886,3 +886,185 @@ h1, h2, h5, .navbar-brand {
 	[data-bs-theme="dark"] .custom-toast {
 		background: #2c3b63;
 	}
+
+/* Keeps the phone number on one line and lets people tap it to call */
+.phone-link {
+	color: inherit;
+	white-space: nowrap;
+}
+
+/* ===== Phone layout ===== */
+@media (max-width: 767px) {
+	/* More room at the edges of the screen */
+	.container {
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+	}
+
+	main > .container.py-5 {
+		padding-top: 2.25rem !important;
+		padding-bottom: 2.5rem !important;
+	}
+
+	.page-header {
+		padding: 2.25rem 0;
+	}
+
+	.page-header:has(+ .stats-bar) {
+		padding-bottom: 3.75rem;
+	}
+
+	/* A long centered paragraph is hard to read, so line the bio up on the left */
+	.lead-text {
+		font-size: 1rem;
+		line-height: 1.7;
+		text-align: left;
+	}
+
+	.hero .btn {
+		flex: 1 1 auto;
+	}
+
+	/* Every button is tall enough to tap easily */
+	.btn-accent,
+	.btn-outline-navy,
+	.btn-outline-light-custom,
+	.contact-card .btn-accent {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		min-height: 46px;
+		font-size: 1rem;
+	}
+
+	.btn.d-none {
+		display: none !important;
+	}
+
+	/* Work, Leadership, Education: three equal buttons that always fit on one row */
+	.exp-tabs {
+		flex-wrap: nowrap;
+		gap: 0.6rem;
+		margin-bottom: 2rem !important;
+	}
+
+		.exp-tabs .nav-item {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+
+		.exp-tabs .nav-link {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.15rem;
+			width: 100%;
+			margin: 0;
+			padding: 0.6rem 0.25rem;
+			border-radius: 14px;
+			font-size: 0.9rem;
+		}
+
+		.exp-tabs .nav-link i {
+			font-size: 1.25rem;
+			line-height: 1.2;
+		}
+
+	/* Project filters: four equal buttons on one row */
+	#filters {
+		display: grid !important;
+		grid-template-columns: repeat(4, 1fr);
+		margin-bottom: 2rem !important;
+	}
+
+	.filter-btn {
+		min-height: 46px;
+		padding: 0.4rem 0;
+		font-size: 0.9rem;
+		white-space: nowrap;
+	}
+
+		.filter-btn span {
+			padding: 0.1rem 0.4rem;
+			font-size: 0.75rem;
+			margin-left: 0.1rem;
+		}
+
+	/* Experience page */
+	.stat-box {
+		height: 100%;
+		padding: 1.1rem 0.75rem;
+	}
+
+	.stat-number {
+		font-size: 2rem;
+	}
+
+	.timeline {
+		padding-left: 1.5rem;
+	}
+
+		.timeline::before {
+			left: 0.25rem;
+		}
+
+	.timeline-dot {
+		left: -1.7rem;
+	}
+
+	.timeline-item {
+		margin-bottom: 1.75rem;
+	}
+
+	.timeline-card {
+		padding: 1.35rem 1.2rem;
+	}
+
+		.timeline-card h4 {
+			font-size: 1.3rem;
+		}
+
+	/* Contact page */
+	.contact-card .card-body {
+		padding: 1.5rem 1.25rem;
+	}
+
+	.contact-card .btn {
+		width: 100%;
+	}
+
+	.contact-icon {
+		font-size: 2rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.contact-detail {
+		min-height: 0;
+	}
+}
+
+/* Menu that opens from the top bar on phones and tablets */
+@media (max-width: 991px) {
+	.custom-nav .navbar-nav {
+		padding-top: 0.75rem;
+	}
+
+	.custom-nav .nav-link {
+		margin-left: 0;
+		padding: 0.85rem 0.25rem;
+		font-size: 1.1rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+		.custom-nav .nav-link:hover {
+			border-bottom: none;
+		}
+
+		/* The page you're on */
+		.custom-nav .nav-link[aria-current="page"] {
+			color: #fff;
+			padding-left: 0.85rem;
+			box-shadow: inset 3px 0 0 var(--accent);
+		}
+}

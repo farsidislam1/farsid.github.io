@@ -6,6 +6,12 @@ if (topBar) {
     const updateTopBar = () => topBar.classList.toggle("scrolled", window.scrollY > 10);
     window.addEventListener("scroll", updateTopBar, { passive: true });
     updateTopBar();
+
+    // Mark the page you're on, so the phone menu can highlight it
+    const page = window.location.pathname.split("/").pop() || "index.html";
+    topBar.querySelectorAll(".nav-link").forEach(link => {
+        if (link.getAttribute("href") === page) link.setAttribute("aria-current", "page");
+    });
 }
 
 // ===== DARK MODE BUTTON =====
