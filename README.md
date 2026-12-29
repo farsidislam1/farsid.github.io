@@ -1,4 +1,4 @@
-# Farsid Islam | Portfolio
+# Farsid Islam | Portfolio 💼
 
 My personal portfolio website, with my experience, projects, skills, and resume all in one place.
 
