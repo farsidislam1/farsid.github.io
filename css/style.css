@@ -177,6 +177,11 @@ h1, h2, h5, .navbar-brand {
 		font-size: 2.2rem;
 	}
 
+	/* Sized to the screen height so the name below it is visible without scrolling */
+	.profile-photo {
+		max-width: min(62vw, 32vh);
+	}
+
 	.hero .d-flex {
 		justify-content: center;
 	}

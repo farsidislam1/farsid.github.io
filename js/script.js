@@ -96,6 +96,23 @@ if (typedTitle) {
         typedTitle.classList.add("typing");
 
         const chars = typedTitle.querySelectorAll(".typed-char");
+
+        // On phones the name sits below the photo, so type it in the middle of the
+        // screen first. It glides down to its normal spot once it's finished.
+        const onPhone = window.matchMedia("(max-width: 767px)").matches;
+        const centered = onPhone && window.scrollY < 50;
+
+        if (centered) {
+            const box = typedTitle.getBoundingClientRect();
+            const barHeight = document.querySelector(".custom-nav").offsetHeight;
+            const middle = (barHeight + window.innerHeight) / 2;
+            typedTitle.style.transform = `translateY(${middle - (box.top + box.height / 2)}px) scale(1.08)`;
+        }
+
+        const settleTitle = () => {
+            typedTitle.style.transition = "transform 0.9s cubic-bezier(0.65, 0, 0.35, 1)";
+            typedTitle.style.transform = "none";
+        };
         let next = 0;
 
         const typeNext = () => {
@@ -107,7 +124,15 @@ if (typedTitle) {
                 setTimeout(typeNext, 75);
             } else {
                 chars[chars.length - 1].classList.add("cursor", "blink");
-                showIntro();
+
+                if (centered) {
+                    // Short pause so the full name can be read, then move it and bring in the rest
+                    setTimeout(settleTitle, 350);
+                    setTimeout(showIntro, 850);
+                } else {
+                    showIntro();
+                }
+
                 setTimeout(() => chars[chars.length - 1].classList.remove("cursor", "blink"), 2500);
             }
         };
