@@ -83,12 +83,14 @@
 		"category": "Web",
 		"date": "Fall 2026",
 		"icon": "bi-shop",
-		"description": "Team project building a mobile-first umbrella website for a Norman restaurant group with two concepts.",
-		"technologies": [ "HTML", "CSS", "JavaScript", "Bootstrap", "GitHub" ],
+		"description": "Team of 5 redesign of the website for The Library, a GL Dining bar and kitchen in Norman, Oklahoma.",
+		"technologies": [ "HTML", "CSS", "JavaScript", "Formspree", "GitHub" ],
+		"link": "https://angelinalang.github.io/fullystacked/index.html",
 		"highlights": [
-			"Owned site content and copy for both restaurants",
-			"Contributed to client requirements and competitor website research",
-			"Co-leading the final client presentation"
+			"Helped organize the pages and removed sections the site no longer needed",
+			"Helped add Instagram and Facebook links so customers can find the restaurant on social media",
+			"Helped swap in the right photos",
+			"Helped set up Formspree so job applications on the Careers page get sent by email"
 		]
 	},
 	{

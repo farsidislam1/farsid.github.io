@@ -15,6 +15,9 @@ function renderProjects(list) {
     list.forEach(project => {
         const index = allProjects.indexOf(project);
         const tags = project.technologies.map(tech => `<span>${tech}</span>`).join("");
+        const liveLink = project.link
+            ? `<a class="btn btn-outline-navy btn-sm mt-2" href="${project.link}" target="_blank" rel="noopener">Visit Website</a>`
+            : "";
 
         grid.innerHTML += `
       <div class="col-md-6 col-lg-4 reveal visible">
@@ -29,6 +32,7 @@ function renderProjects(list) {
             <p class="card-text">${project.description}</p>
             <div class="tech-tags mt-auto">${tags}</div>
             <button class="btn btn-accent btn-sm mt-3 details-btn" data-index="${index}">View Details</button>
+            ${liveLink}
           </div>
         </div>
       </div>`;
@@ -91,6 +95,11 @@ if (grid) {
             project.highlights.map(h => `<li>${h}</li>`).join("");
         document.getElementById("modalTech").innerHTML =
             project.technologies.map(t => `<span>${t}</span>`).join("");
+
+        // Only show the live site button for projects that have a link
+        const modalLink = document.getElementById("modalLink");
+        modalLink.classList.toggle("d-none", !project.link);
+        modalLink.href = project.link || "#";
 
         bootstrap.Modal.getOrCreateInstance(document.getElementById("projectModal")).show();
     });
