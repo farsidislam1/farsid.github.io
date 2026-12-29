@@ -13,6 +13,21 @@
 		]
 	},
 	{
+		"title": "Marketing with Maven Campaign Analysis",
+		"category": "Data",
+		"date": "Fall 2026",
+		"icon": "bi-bullseye",
+		"description": "Team Tableau project on 2,232 customers that asked who a retailer's next marketing campaign should target, and with what offer.",
+		"technologies": [ "Tableau", "Customer Segmentation", "Data Storytelling" ],
+		"highlights": [
+			"Built and presented the Household Spending and Offer Opportunities dashboards on a team of 5",
+			"Found that customers without kids spent more than twice as much as those with one child ($1,105 vs. $474 on average over two years)",
+			"Found that deals made up 42% of purchases for households with 2+ kids, compared to 7% for those with none",
+			"Recommended testing a separate family bundle against another offer",
+			"Team result: a targeting rule covering 37% of customers that captured 76% of the latest campaign's responders"
+		]
+	},
+	{
 		"title": "AI Incident Intake Agent",
 		"category": "AI",
 		"date": "Summer 2026",
