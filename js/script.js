@@ -97,16 +97,26 @@ if (typedTitle) {
 
         const chars = typedTitle.querySelectorAll(".typed-char");
 
-        // On phones the name sits below the photo, so type it in the middle of the
-        // screen first. It glides down to its normal spot once it's finished.
+        // Type the name in the middle of the screen first. It glides to its normal
+        // spot once it's finished.
         const onPhone = window.matchMedia("(max-width: 767px)").matches;
-        const centered = onPhone && window.scrollY < 50;
+        const centered = window.scrollY < 50;
 
         if (centered) {
-            const box = typedTitle.getBoundingClientRect();
+            // Measure the letters themselves, since the heading is wider than its text
+            const first = chars[0].getBoundingClientRect();
+            const last = chars[chars.length - 1].getBoundingClientRect();
+            const textMiddleX = (first.left + last.right) / 2;
+            const textMiddleY = (first.top + last.bottom) / 2;
+            const scale = onPhone ? 1.08 : 1.35;
             const barHeight = document.querySelector(".custom-nav").offsetHeight;
             const middle = (barHeight + window.innerHeight) / 2;
-            typedTitle.style.transform = `translateY(${middle - (box.top + box.height / 2)}px) scale(1.08)`;
+            const moveX = document.documentElement.clientWidth / 2 - textMiddleX;
+
+            // Grow from the middle of the text, so it stays centered at the bigger size
+            const box = typedTitle.getBoundingClientRect();
+            typedTitle.style.transformOrigin = `${textMiddleX - box.left}px ${textMiddleY - box.top}px`;
+            typedTitle.style.transform = `translate(${moveX}px, ${middle - textMiddleY}px) scale(${scale})`;
         }
 
         const settleTitle = () => {
